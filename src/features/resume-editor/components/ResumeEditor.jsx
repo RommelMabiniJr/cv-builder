@@ -1,5 +1,6 @@
 import PersonalInfoForm from "./PersonalInfoForm";
 import ProfessionalSummaryForm from "./ProfessionalSummaryForm";
+import ExperienceSection from "./ExperienceSection";
 
 function ResumeEditor({ resume, dispatch }) {
   return (
@@ -19,10 +20,10 @@ function ResumeEditor({ resume, dispatch }) {
 
         <ProfessionalSummaryForm summary={resume.summary} dispatch={dispatch} />
 
-        <section className="editor-section">
-          <h2>Experience</h2>
-          <p>{resume.experience.length} work experience entries</p>
-        </section>
+        <ExperienceSection
+          experiences={resume.experience}
+          dispatch={dispatch}
+        />
 
         <section className="editor-section">
           <h2>Education</h2>

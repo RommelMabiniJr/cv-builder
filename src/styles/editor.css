@@ -290,6 +290,71 @@
   line-height: 1.4;
 }
 
+.editor-section__header,
+.experience-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.editor-section__header {
+  margin-bottom: 1.25rem;
+}
+
+.editor-section__header p {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.experience-card {
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.experience-card__header h3 {
+  font-size: 0.95rem;
+}
+
+.form-field textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+  resize: vertical;
+}
+
+.form-field small {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.empty-state {
+  padding: 1.5rem;
+  color: #6b7280;
+  text-align: center;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+}
+
 /* Tablet */
 @media (max-width: 1023px) {
   .editor-layout {
