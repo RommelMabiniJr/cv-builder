@@ -73,8 +73,12 @@ function ResumePreview({ resume }) {
                   <h3>{item.qualification}</h3>
                   <p>{item.institution}</p>
                   <p className="resume-entry__meta">
-                    {item.startDate} – {item.endDate}
+                    {[item.location, item.startDate, item.endDate]
+                      .filter(Boolean)
+                      .join(" | ")}
                   </p>
+
+                  {item.details && <p>{item.details}</p>}
                 </div>
               ))}
             </section>
