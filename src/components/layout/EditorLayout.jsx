@@ -1,10 +1,10 @@
 import ResumeEditor from "../../features/resume-editor/components/ResumeEditor";
 import ResumePreview from "../../features/resume-preview/components/ResumePreview";
 
-function EditorLayout({ resume }) {
+function EditorLayout({ resume, dispatch }) {
   return (
     <main className="editor-layout">
-      <ResumeEditor resume={resume} />
+      <ResumeEditor resume={resume} dispatch={dispatch}/>
       <ResumePreview resume={resume} />
     </main>
   );

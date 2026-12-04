@@ -43,7 +43,7 @@ function App() {
         onLoadSample={handleLoadSample}
       />
 
-      <EditorLayout resume={resume} />
+      <EditorLayout resume={resume} dispatch={dispatch}/>
     </div>
   );
 }
