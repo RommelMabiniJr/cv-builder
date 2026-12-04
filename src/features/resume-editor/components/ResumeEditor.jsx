@@ -1,4 +1,5 @@
 import PersonalInfoForm from "./PersonalInfoForm";
+import ProfessionalSummaryForm from "./ProfessionalSummaryForm";
 
 function ResumeEditor({ resume, dispatch }) {
   return (
@@ -16,12 +17,7 @@ function ResumeEditor({ resume, dispatch }) {
           dispatch={dispatch}
         />
 
-        <section className="editor-section">
-          <h2>Professional summary</h2>
-          <p>
-            {resume.summary || "Your professional summary will appear here."}
-          </p>
-        </section>
+        <ProfessionalSummaryForm summary={resume.summary} dispatch={dispatch} />
 
         <section className="editor-section">
           <h2>Experience</h2>
