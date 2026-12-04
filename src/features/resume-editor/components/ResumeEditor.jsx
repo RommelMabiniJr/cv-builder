@@ -1,6 +1,6 @@
-function ResumeEditor({ resume }) {
-  const { personalInfo } = resume;
+import PersonalInfoForm from "./PersonalInfoForm";
 
+function ResumeEditor({ resume, dispatch }) {
   return (
     <section className="editor-panel" aria-labelledby="editor-heading">
       <div className="panel-heading">
@@ -11,13 +11,10 @@ function ResumeEditor({ resume }) {
       </div>
 
       <div className="editor-content">
-        <section className="editor-section">
-          <h2>Personal information</h2>
-
-          <p>{personalInfo.fullName || "Your name will appear here"}</p>
-
-          <p>{personalInfo.jobTitle || "Your professional title"}</p>
-        </section>
+        <PersonalInfoForm
+          personalInfo={resume.personalInfo}
+          dispatch={dispatch}
+        />
 
         <section className="editor-section">
           <h2>Professional summary</h2>
