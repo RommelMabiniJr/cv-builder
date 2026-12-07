@@ -89,10 +89,13 @@ function ResumePreview({ resume }) {
               <h2>Skills</h2>
 
               {resume.skills.map((group) => (
-                <p key={group.id}>
-                  <strong>{group.category}: </strong>
-                  {group.items.join(", ")}
-                </p>
+                <div key={group.id}>
+                  {group.category && <h3>{group.category}</h3>}
+
+                  {group.items.filter(Boolean).length > 0 && (
+                    <p>{group.items.filter(Boolean).join(", ")}</p>
+                  )}
+                </div>
               ))}
             </section>
           )}

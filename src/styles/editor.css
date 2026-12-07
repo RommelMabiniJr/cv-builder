@@ -355,6 +355,58 @@
   border-radius: 8px;
 }
 
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skill-list > label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.skill-item input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.add-skill-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.add-skill-form .form-field {
+  flex: 1;
+}
+
+.add-skill-form button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .add-skill-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .skill-item {
+    align-items: stretch;
+  }
+}
+
 /* Tablet */
 @media (max-width: 1023px) {
   .editor-layout {

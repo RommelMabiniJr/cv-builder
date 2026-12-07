@@ -2,6 +2,7 @@ import PersonalInfoForm from "./PersonalInfoForm";
 import ProfessionalSummaryForm from "./ProfessionalSummaryForm";
 import ExperienceSection from "./ExperienceSection";
 import EducationSection from "./EducationSection";
+import SkillsSection from "./SkillsSection";
 
 function ResumeEditor({ resume, dispatch }) {
   return (
@@ -28,10 +29,7 @@ function ResumeEditor({ resume, dispatch }) {
 
         <EducationSection education={resume.education} dispatch={dispatch} />
 
-        <section className="editor-section">
-          <h2>Skills</h2>
-          <p>{resume.skills.length} skill groups</p>
-        </section>
+        <SkillsSection skills={resume.skills} dispatch={dispatch} />
 
         <section className="editor-section">
           <h2>Projects</h2>
