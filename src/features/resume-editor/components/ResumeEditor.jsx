@@ -3,6 +3,7 @@ import ProfessionalSummaryForm from "./ProfessionalSummaryForm";
 import ExperienceSection from "./ExperienceSection";
 import EducationSection from "./EducationSection";
 import SkillsSection from "./SkillsSection";
+import ProjectsSection from "./ProjectsSection";
 
 function ResumeEditor({ resume, dispatch }) {
   return (
@@ -31,10 +32,7 @@ function ResumeEditor({ resume, dispatch }) {
 
         <SkillsSection skills={resume.skills} dispatch={dispatch} />
 
-        <section className="editor-section">
-          <h2>Projects</h2>
-          <p>{resume.projects.length} project entries</p>
-        </section>
+        <ProjectsSection projects={resume.projects} dispatch={dispatch} />
 
         <section className="editor-section">
           <h2>Certifications</h2>

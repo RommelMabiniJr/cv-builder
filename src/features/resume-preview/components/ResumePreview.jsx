@@ -106,13 +106,30 @@ function ResumePreview({ resume }) {
 
               {resume.projects.map((project) => (
                 <div className="resume-entry" key={project.id}>
-                  <h3>{project.name}</h3>
-                  <p>{project.role}</p>
-                  <ul>
-                    {project.bullets.map((bullet, index) => (
-                      <li key={`${project.id}-bullet-${index}`}>{bullet}</li>
-                    ))}
-                  </ul>
+                  {project.name && <h3>{project.name}</h3>}
+
+                  {project.role && <p>{project.role}</p>}
+
+                  {project.link && (
+                    <p>
+                      <a href={project.link}>{project.link}</a>
+                    </p>
+                  )}
+
+                  {project.technologies.filter(Boolean).length > 0 && (
+                    <p>
+                      <strong>Technologies:</strong>{" "}
+                      {project.technologies.filter(Boolean).join(", ")}
+                    </p>
+                  )}
+
+                  {project.bullets.filter(Boolean).length > 0 && (
+                    <ul>
+                      {project.bullets.filter(Boolean).map((bullet, index) => (
+                        <li key={`${project.id}-bullet-${index}`}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               ))}
             </section>
