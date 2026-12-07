@@ -396,6 +396,16 @@
   flex-shrink: 0;
 }
 
+.project-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-bullets h4 {
+  font-size: 0.9rem;
+}
+
 @media (max-width: 480px) {
   .add-skill-form {
     align-items: stretch;
