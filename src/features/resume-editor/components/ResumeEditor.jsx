@@ -4,6 +4,7 @@ import ExperienceSection from "./ExperienceSection";
 import EducationSection from "./EducationSection";
 import SkillsSection from "./SkillsSection";
 import ProjectsSection from "./ProjectsSection";
+import CertificationsSection from "./CertificationsSection";
 
 function ResumeEditor({ resume, dispatch }) {
   return (
@@ -34,10 +35,10 @@ function ResumeEditor({ resume, dispatch }) {
 
         <ProjectsSection projects={resume.projects} dispatch={dispatch} />
 
-        <section className="editor-section">
-          <h2>Certifications</h2>
-          <p>{resume.certifications.length} certifications</p>
-        </section>
+        <CertificationsSection
+          certifications={resume.certifications}
+          dispatch={dispatch}
+        />
       </div>
     </section>
   );

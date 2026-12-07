@@ -139,12 +139,24 @@ function ResumePreview({ resume }) {
             <section className="resume-document__section">
               <h2>Certifications</h2>
 
-              {resume.certifications.map((item) => (
-                <div className="resume-entry" key={item.id}>
-                  <h3>{item.name}</h3>
+              {resume.certifications.map((certification) => (
+                <div className="resume-entry" key={certification.id}>
+                  <h3>{certification.name}</h3>
+
                   <p>
-                    {item.issuer} · {item.date}
+                    {certification.issuer}
+                    {certification.date && ` · ${certification.date}`}
                   </p>
+
+                  {certification.link && (
+                    <a
+                      href={certification.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View credential
+                    </a>
+                  )}
                 </div>
               ))}
             </section>
