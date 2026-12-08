@@ -65,8 +65,14 @@ function ResumePreview({ resume, dispatch }) {
   );
 }
 
-function handleExportPDF() {
-  window.print();
+async function handleExportPDF() {
+  try {
+    await document.fonts.ready;
+    window.print();
+  } catch (error) {
+    console.error("Unable to prepare fonts for PDF export:", error);
+    window.print();
+  }
 }
 
 export default ResumePreview;
