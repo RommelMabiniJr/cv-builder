@@ -1,3 +1,5 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap'); */
+
 :root {
   /* Brand */
   --color-primary: #2563eb;
@@ -36,4 +38,13 @@
   /* Shadows */
   --shadow-sm: 0 1px 3px rgb(15 23 42 / 8%);
   --shadow-md: 0 4px 12px rgb(15 23 42 / 8%);
+
+
+   /* Resume preview */
+  --resume-color-text: #1e293b;
+  --resume-color-muted: #64748b;
+  --resume-color-border: #cbd5e1;
+  --resume-color-accent: #2563eb;
+
+  --resume-font-family: Arial, sans-serif;
 }

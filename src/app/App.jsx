@@ -7,7 +7,6 @@ import { resumeReducer } from "../features/resume-editor/state/resumeReducer";
 import { RESUME_ACTIONS } from "../features/resume-editor/state/resumeActions";
 import { createSampleResume } from "../data/sampleResume";
 
-import "../styles/editor.css";
 
 function App() {
   const [resume, dispatch] = useReducer(
