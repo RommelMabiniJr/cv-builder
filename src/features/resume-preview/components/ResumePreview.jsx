@@ -1,14 +1,25 @@
 import ModernTemplate from "../templates/ModernTemplate";
 
+import { RESUME_ACTIONS } from "../../resume-editor/state/resumeActions";
+
 const TEMPLATE_COMPONENTS = {
   modern: ModernTemplate,
 };
 
-function ResumePreview({ resume }) {
+function ResumePreview({ resume, dispatch }) {
   const selectedTemplate = resume.settings?.template || "modern";
 
   const TemplateComponent =
     TEMPLATE_COMPONENTS[selectedTemplate] || ModernTemplate;
+
+  function handleTemplateChange(event) {
+    dispatch({
+      type: RESUME_ACTIONS.UPDATE_SETTINGS,
+      payload: {
+        template: event.target.value,
+      },
+    });
+  }
 
   return (
     <section className="preview-panel" aria-labelledby="preview-heading">
@@ -18,7 +29,25 @@ function ResumePreview({ resume }) {
           <p>Your document updates as you edit.</p>
         </div>
 
-        <span className="preview-label">A4 document</span>
+        <div className="preview-toolbar">
+          <label htmlFor="template-select">Template</label>
+
+          <select
+            id="template-select"
+            value={selectedTemplate}
+            onChange={handleTemplateChange}
+          >
+            <option value="modern">Modern</option>
+            <option value="classic" disabled>
+              Classic (Coming soon)
+            </option>
+            <option value="minimal" disabled>
+              Minimal (Coming soon)
+            </option>
+          </select>
+
+          <span className="preview-label">A4 document</span>
+        </div>
       </div>
 
       <div className="preview-content">
