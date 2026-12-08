@@ -16,6 +16,7 @@ import "./styles/preview.css";
 // Resume templates
 import "./features/resume-preview/templates/modern.css";
 import "./features/resume-preview/templates/classic.css";
+import "./features/resume-preview/templates/minimal.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

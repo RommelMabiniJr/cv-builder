@@ -6,9 +6,13 @@
 
 .resume-document--modern {
   color: #1e293b;
-  font-family: "Inter", sans-serif;
   font-size: 12px;
   line-height: 1.5;
+
+  --font-heading: "Syne", sans-serif;
+  --font-body: "Public Sans", sans-serif;
+
+  font-family: var(--font-body);
 }
 
 /* Montserrat typography for headings */
@@ -16,7 +20,7 @@
 .resume-document--modern h1,
 .resume-document--modern h2,
 .resume-document--modern h3 {
-  font-family: "Montserrat", sans-serif;
+  font-family: var(--font-heading);
 }
 
 /* Reset template-specific spacing */
