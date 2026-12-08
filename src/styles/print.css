@@ -1,0 +1,70 @@
+
+/* =========================================
+   PRINT LAYOUT
+========================================= */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  /* Reset application layout */
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: white;
+  }
+
+  .app-shell {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  /* Hide application controls */
+  .app-header,
+  .editor-panel,
+  .preview-panel > .panel-heading {
+    display: none !important;
+  }
+
+  /* Remove screen layout constraints */
+  .editor-layout {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .preview-panel,
+  .preview-content {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: white;
+    border: 0;
+  }
+
+  /* Resume document */
+  .resume-document {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+}

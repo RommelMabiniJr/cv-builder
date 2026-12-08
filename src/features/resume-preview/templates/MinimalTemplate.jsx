@@ -172,7 +172,7 @@ function MinimalTemplate({ resume }) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      View project
+                      View project ↗
                     </a>
                   )}
                 </div>
@@ -240,7 +240,7 @@ function MinimalTemplate({ resume }) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      View credential
+                      View credential ↗
                     </a>
                   </p>
                 )}
