@@ -5,7 +5,7 @@
 
 @page {
   size: A4;
-  margin: 0;
+  margin: 16mm;
 }
 
 @media print {
@@ -66,12 +66,48 @@
     max-width: none;
     min-height: 0;
     margin: 0;
-    padding: 16mm;
+    padding: 0;
     box-shadow: none;
   }
 
   .resume-document,
   .resume-document * {
     box-sizing: border-box;
+  }
+
+  /* Keep the resume header together where possible */
+  .resume-document__header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Keep section headings with their following content */
+  .resume-document__section > h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Avoid splitting individual resume entries when they fit */
+  .resume-document__entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Keep entry titles and dates together */
+  .resume-document__entry-heading {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Keep individual skill groups together */
+  .resume-document__skill-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Avoid splitting individual bullet points */
+  .resume-document li {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
