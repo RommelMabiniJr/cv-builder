@@ -6,9 +6,19 @@
 
 .resume-document--classic {
   color: #222;
-  font-family: Georgia, "Times New Roman", serif;
   font-size: 12px;
   line-height: 1.55;
+
+  --font-heading: 'Lora', Georgia, serif;
+  --font-body: 'Proza Libre', sans-serif;
+
+  font-family: var(--font-body);
+}
+
+.resume-document--classic h1,
+.resume-document--classic h2,
+.resume-document--classic h3 {
+  font-family: var(--font-heading);
 }
 
 /* Typography reset */

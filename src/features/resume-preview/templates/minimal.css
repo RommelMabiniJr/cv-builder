@@ -1,0 +1,255 @@
+
+/* =========================================
+   MINIMAL TEMPLATE
+   Clean & Restrained
+========================================= */
+
+.resume-document--minimal {
+  color: #292929;
+  font-size: 11px;
+  line-height: 1.55;
+
+  --font-heading: 'Albert Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+
+  font-family: var(--font-body);
+}
+
+.resume-document--minimal h1,
+.resume-document--minimal h2,
+.resume-document--minimal h3 {
+  font-family: var(--font-heading);
+}
+
+/* Typography reset */
+
+.resume-document--minimal h1,
+.resume-document--minimal h2,
+.resume-document--minimal h3,
+.resume-document--minimal p,
+.resume-document--minimal ul {
+  margin-top: 0;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.resume-document--minimal .resume-document__header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+.resume-document--minimal .resume-document__header h1 {
+  margin-bottom: 3px;
+  color: #171717;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.resume-document--minimal .resume-document__header > p {
+  margin-bottom: 8px;
+  color: #666;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Contact information */
+
+.resume-document--minimal .resume-document__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-document--minimal .resume-document__contact li {
+  color: #666;
+  font-size: 10px;
+}
+
+.resume-document--minimal .resume-document__contact li:not(:last-child)::after {
+  content: "·";
+  margin: 0 8px;
+  color: #aaa;
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.resume-document--minimal .resume-document__section {
+  margin-top: 17px;
+}
+
+.resume-document--minimal .resume-document__section > h2 {
+  margin-bottom: 8px;
+  color: #777;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.resume-document--minimal .resume-document__section > p {
+  margin-bottom: 0;
+  color: #383838;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* =========================================
+   ENTRIES
+========================================= */
+
+.resume-document--minimal .resume-document__entry {
+  margin-bottom: 11px;
+}
+
+.resume-document--minimal .resume-document__entry:last-child {
+  margin-bottom: 0;
+}
+
+.resume-document--minimal .resume-document__entry-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.resume-document--minimal .resume-document__entry-heading h3 {
+  min-width: 0;
+  margin: 0;
+  color: #222;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.resume-document--minimal .resume-document__entry-date {
+  flex-shrink: 0;
+  color: #777;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* Metadata and descriptions */
+
+.resume-document--minimal .resume-document__entry > p {
+  margin: 0 0 3px;
+  color: #555;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.resume-document--minimal .resume-document__entry > .resume-document__entry-meta {
+  color: #777;
+}
+
+.resume-document--minimal .resume-document__entry ul {
+  margin: 4px 0 0;
+  padding-left: 15px;
+}
+
+.resume-document--minimal .resume-document__entry ul li {
+  margin-bottom: 2px;
+  padding-left: 1px;
+  color: #383838;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.resume-document--minimal .resume-document__entry ul li:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   SKILLS
+========================================= */
+
+.resume-document--minimal .resume-document__skill-group {
+  margin-bottom: 6px;
+}
+
+.resume-document--minimal .resume-document__skill-group:last-child {
+  margin-bottom: 0;
+}
+
+.resume-document--minimal .resume-document__skill-category {
+  margin: 0 0 2px;
+  color: #333;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.resume-document--minimal .resume-document__skill-list {
+  margin: 0;
+  color: #555;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
+.resume-document--minimal a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #bbb;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.resume-document--minimal .resume-document__entry-link {
+  flex-shrink: 0;
+  color: #666;
+  font-size: 9px;
+}
+
+.resume-document--minimal .resume-document__entry-link-wrapper {
+  margin-top: 2px !important;
+}
+
+/* =========================================
+   RESPONSIVE PREVIEW
+========================================= */
+
+@media (max-width: 600px) {
+  .resume-document--minimal .resume-document__header h1 {
+    font-size: 26px;
+  }
+
+  .resume-document--minimal .resume-document__entry-heading {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+
+  .resume-document--minimal .resume-document__entry-date {
+    text-align: left;
+  }
+}
+
+/* =========================================
+   PRINT
+========================================= */
+
+@media print {
+  .resume-document--minimal {
+    color: #292929;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume-document--minimal a {
+    color: inherit;
+  }
+}

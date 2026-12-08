@@ -1,11 +1,13 @@
 import ModernTemplate from "../templates/ModernTemplate";
 import ClassicTemplate from "../templates/ClassicTemplate";
+import MinimalTemplate from "../templates/MinimalTemplate";
 
 import { RESUME_ACTIONS } from "../../resume-editor/state/resumeActions";
 
 const TEMPLATE_COMPONENTS = {
   modern: ModernTemplate,
   classic: ClassicTemplate,
+  minimal: MinimalTemplate
 };
 
 function ResumePreview({ resume, dispatch }) {
@@ -41,9 +43,7 @@ function ResumePreview({ resume, dispatch }) {
           >
             <option value="modern">Modern</option>
             <option value="classic">Classic</option>
-            <option value="minimal" disabled>
-              Minimal (Coming soon)
-            </option>
+            <option value="minimal">Minimal</option>
           </select>
 
           <span className="preview-label">A4 document</span>
