@@ -1,0 +1,253 @@
+
+/* =========================================
+   CLASSIC TEMPLATE
+   Traditional Professional
+========================================= */
+
+.resume-document--classic {
+  color: #222;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* Typography reset */
+
+.resume-document--classic h1,
+.resume-document--classic h2,
+.resume-document--classic h3,
+.resume-document--classic p,
+.resume-document--classic ul {
+  margin-top: 0;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.resume-document--classic .resume-document__header {
+  padding-bottom: 18px;
+  border-bottom: 2px solid #333;
+  text-align: center;
+}
+
+.resume-document--classic .resume-document__header h1 {
+  margin-bottom: 5px;
+  color: #111;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.resume-document--classic .resume-document__header > p {
+  margin-bottom: 8px;
+  color: #444;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Contact information */
+
+.resume-document--classic .resume-document__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-document--classic .resume-document__contact li {
+  color: #444;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+}
+
+.resume-document--classic .resume-document__contact li:not(:last-child)::after {
+  content: "|";
+  margin: 0 9px;
+  color: #888;
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.resume-document--classic .resume-document__section {
+  margin-top: 20px;
+}
+
+.resume-document--classic .resume-document__section > h2 {
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #777;
+  color: #222;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.resume-document--classic .resume-document__section > p {
+  margin-bottom: 0;
+  color: #333;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* =========================================
+   ENTRIES
+========================================= */
+
+.resume-document--classic .resume-document__entry {
+  margin-bottom: 13px;
+}
+
+.resume-document--classic .resume-document__entry:last-child {
+  margin-bottom: 0;
+}
+
+.resume-document--classic .resume-document__entry-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.resume-document--classic .resume-document__entry-heading h3 {
+  min-width: 0;
+  margin: 0;
+  color: #222;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.resume-document--classic .resume-document__entry-date {
+  flex-shrink: 0;
+  color: #555;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* Metadata and descriptions */
+
+.resume-document--classic .resume-document__entry > p {
+  margin: 0 0 4px;
+  color: #444;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.resume-document--classic .resume-document__entry > .resume-document__entry-meta {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+}
+
+.resume-document--classic .resume-document__entry ul {
+  margin: 5px 0 0;
+  padding-left: 17px;
+}
+
+.resume-document--classic .resume-document__entry ul li {
+  margin-bottom: 3px;
+  padding-left: 2px;
+  color: #333;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.resume-document--classic .resume-document__entry ul li:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   SKILLS
+========================================= */
+
+.resume-document--classic .resume-document__skill-group {
+  margin-bottom: 7px;
+}
+
+.resume-document--classic .resume-document__skill-group:last-child {
+  margin-bottom: 0;
+}
+
+.resume-document--classic .resume-document__skill-category {
+  margin: 0 0 2px;
+  color: #222;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.resume-document--classic .resume-document__skill-list {
+  margin: 0;
+  color: #333;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
+.resume-document--classic a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.resume-document--classic .resume-document__entry-link {
+  flex-shrink: 0;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+}
+
+.resume-document--classic .resume-document__entry-link-wrapper {
+  margin-top: 3px !important;
+}
+
+/* =========================================
+   RESPONSIVE PREVIEW
+========================================= */
+
+@media (max-width: 600px) {
+  .resume-document--classic .resume-document__header h1 {
+    font-size: 27px;
+  }
+
+  .resume-document--classic .resume-document__entry-heading {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+
+  .resume-document--classic .resume-document__entry-date {
+    text-align: left;
+  }
+}
+
+/* =========================================
+   PRINT
+========================================= */
+
+@media print {
+  .resume-document--classic {
+    color: #222;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume-document--classic a {
+    color: inherit;
+  }
+}

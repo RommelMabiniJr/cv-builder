@@ -1,9 +1,11 @@
 import ModernTemplate from "../templates/ModernTemplate";
+import ClassicTemplate from "../templates/ClassicTemplate";
 
 import { RESUME_ACTIONS } from "../../resume-editor/state/resumeActions";
 
 const TEMPLATE_COMPONENTS = {
   modern: ModernTemplate,
+  classic: ClassicTemplate,
 };
 
 function ResumePreview({ resume, dispatch }) {
@@ -38,9 +40,7 @@ function ResumePreview({ resume, dispatch }) {
             onChange={handleTemplateChange}
           >
             <option value="modern">Modern</option>
-            <option value="classic" disabled>
-              Classic (Coming soon)
-            </option>
+            <option value="classic">Classic</option>
             <option value="minimal" disabled>
               Minimal (Coming soon)
             </option>
