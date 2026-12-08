@@ -4,8 +4,8 @@ import ResumePreview from "../../features/resume-preview/components/ResumePrevie
 function EditorLayout({ resume, dispatch }) {
   return (
     <main className="editor-layout">
-      <ResumeEditor resume={resume} dispatch={dispatch}/>
-      <ResumePreview resume={resume} />
+      <ResumeEditor resume={resume} dispatch={dispatch} />
+      <ResumePreview resume={resume} dispatch={dispatch} />
     </main>
   );
 }
