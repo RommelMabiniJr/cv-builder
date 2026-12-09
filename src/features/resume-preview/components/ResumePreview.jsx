@@ -46,7 +46,15 @@ function ResumePreview({ resume, dispatch }) {
             <option value="minimal">Minimal</option>
           </select>
 
-          <span className="preview-label">A4 document</span>
+          <button
+            type="button"
+            className="button button--primary"
+            onClick={handleExportPDF}
+          >
+            Export PDF
+          </button>
+
+          {/* <span className="preview-label">A4 document</span> */}
         </div>
       </div>
 
@@ -55,6 +63,16 @@ function ResumePreview({ resume, dispatch }) {
       </div>
     </section>
   );
+}
+
+async function handleExportPDF() {
+  try {
+    await document.fonts.ready;
+    window.print();
+  } catch (error) {
+    console.error("Unable to prepare fonts for PDF export:", error);
+    window.print();
+  }
 }
 
 export default ResumePreview;
