@@ -2,6 +2,9 @@ import { useState } from "react";
 import { createId } from "../../../data/createBlankResume";
 import { RESUME_ACTIONS } from "../state/resumeActions";
 
+import Icon from "../../../components/ui/Icon";
+import StickySectionHeader from "./StickySectionHeader";
+
 function ProjectCard({ project, index, dispatch }) {
   const [newTechnology, setNewTechnology] = useState("");
 
@@ -87,7 +90,10 @@ function ProjectCard({ project, index, dispatch }) {
   return (
     <article className="experience-card">
       <div className="experience-card__header">
-        <h3>Project {index + 1}</h3>
+        <h3>
+          {project.name.trim() ||
+            `Project ${String(index + 1).padStart(2, "0")}`}
+        </h3>
 
         <button
           type="button"
@@ -95,6 +101,7 @@ function ProjectCard({ project, index, dispatch }) {
           onClick={removeProject}
           aria-label={`Remove project ${index + 1}`}
         >
+          <Icon name="trash-2" size={15} />
           Remove project
         </button>
       </div>
@@ -152,6 +159,7 @@ function ProjectCard({ project, index, dispatch }) {
               onClick={() => removeTechnology(technologyIndex)}
               aria-label={`Remove ${technology || `technology ${technologyIndex + 1}`}`}
             >
+              <Icon name="trash-2" size={15} />
               Remove
             </button>
           </div>
@@ -212,6 +220,7 @@ function ProjectCard({ project, index, dispatch }) {
               onClick={() => removeBullet(bulletIndex)}
               aria-label={`Remove project bullet ${bulletIndex + 1}`}
             >
+              <Icon name="trash-2" size={15} />
               Remove
             </button>
           </div>
@@ -241,10 +250,12 @@ function ProjectsSection({ projects, dispatch }) {
 
   return (
     <section className="editor-section" aria-labelledby="projects-heading">
-      <div className="editor-section__header">
+      <StickySectionHeader>
         <div>
           <h2 id="projects-heading">Projects</h2>
-          <p>Showcase projects you've worked on and what you accomplished.</p>
+          <p className="section-description">
+            Showcase projects you've worked on and what you accomplished.
+          </p>
         </div>
 
         <button
@@ -254,7 +265,7 @@ function ProjectsSection({ projects, dispatch }) {
         >
           + Add project
         </button>
-      </div>
+      </StickySectionHeader>
 
       {projects.length === 0 ? (
         <p className="empty-state">No projects added yet.</p>

@@ -1,104 +1,166 @@
-.preview-label {
-  color: var(--color-text-secondary);
-  font-size: 12px;
+/* =========================================
+   PREVIEW PANEL
+========================================= */
+
+.preview-panel {
+  position: relative;
+  container-type: inline-size;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: var(--color-background);
 }
+
+/* =========================================
+   PREVIEW CANVAS
+========================================= */
 
 .preview-content {
-  display: flex;
+  position: relative;
+
   flex: 1;
+  min-height: 0;
+
+  display: flex;
   justify-content: center;
   align-items: flex-start;
-  min-height: 0;
+
   overflow-y: auto;
-  padding: 24px;
+  padding: 32px;
+
+  background-color: var(--color-surface-secondary);
+
+  background-image:
+    linear-gradient(
+      rgb(23 23 23 / 4%) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgb(23 23 23 / 4%) 1px,
+      transparent 1px
+    );
+
+  background-size: 24px 24px;
+
+  scrollbar-color: var(--color-text-muted) transparent;
+  scrollbar-width: thin;
 }
 
-.preview-toolbar {
+
+.preview-frame {
+  position: absolute;
+  inset: 12px 10px;
+  z-index: 5;
+
   display: flex;
+  justify-content: space-between;
+
+  pointer-events: none;
+  overflow: hidden;
+
+  color: var(--color-text-muted);
+  font-family: var(--font-family-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.preview-frame__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  min-width: 0;
+
+  height: 100%;
+  width: 12px;
 }
 
-.preview-toolbar label {
-  color: var(--color-text-secondary);
-  font-size: 13px;
+.preview-frame__side span {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  line-height: 1.2;
 }
 
-.preview-toolbar select {
-  min-height: 36px;
-  padding: 6px 30px 6px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  color: var(--color-text-primary);
-  font: inherit;
-  font-size: 13px;
+.preview-frame__left span {
+  transform: rotate(180deg);
 }
 
-.preview-toolbar select:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
+/* =========================================
+   RESUME PAPER
+   Keep document typography and dimensions
+   independent from application styling.
+========================================= */
 
 .resume-document {
   width: 100%;
   max-width: 794px;
   min-height: 1123px;
   padding: 48px;
-  background: white;
+
+  flex-shrink: 0;
+
+  background: #ffffff;
   color: #1e293b;
+
   font-family: Arial, sans-serif;
   font-size: 12px;
   line-height: 1.6;
-  box-shadow: var(--shadow-md);
 }
-
-.preview-panel {
-  container-type: inline-size;
-}
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 1023px) {
   .preview-content {
-    padding: 16px;
+    padding: 24px 16px;
   }
 
   .resume-document {
     padding: 32px;
+  }
+
+  .preview-label {
+    left: 16px;
+  }
+
+  .preview-frame {
+    visibility: hidden;
   }
 }
 
 @media (max-width: 767px) {
   .preview-content {
     overflow: visible;
+    padding: 20px 12px;
   }
 
   .resume-document {
     min-height: auto;
     padding: 28px;
-  }
-/* 
-  .preview-panel .panel-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
+    box-shadow: 5px 5px 0 rgb(23 23 23 / 18%);
   }
 
-  .preview-toolbar {
-    width: 100%;
-  } */
+  .preview-label {
+    top: 12px;
+    left: 12px;
+    padding: 7px 10px;
+    font-size: 9px;
+  }
 }
 
-@container (max-width: 520px) {
-  .preview-panel .panel-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-  }
+/* =========================================
+   PRINT
+========================================= */
 
-  .preview-toolbar {
-    width: 100%;
-    flex-wrap: wrap;
+@media print {
+  .preview-label {
+    display: none;
   }
 }

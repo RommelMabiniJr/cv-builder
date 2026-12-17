@@ -1,4 +1,5 @@
 import { RESUME_ACTIONS } from "../state/resumeActions";
+import StickySectionHeader from "./StickySectionHeader";
 
 function ProfessionalSummaryForm({ summary, dispatch }) {
   function handleChange(event) {
@@ -13,7 +14,9 @@ function ProfessionalSummaryForm({ summary, dispatch }) {
       className="editor-section"
       aria-labelledby="professional-summary-heading"
     >
-      <h2 id="professional-summary-heading">Professional summary</h2>
+      <StickySectionHeader>
+        <h2 id="professional-summary-heading">Professional summary</h2>
+      </StickySectionHeader>
 
       <form onSubmit={(event) => event.preventDefault()}>
         <div className="form-field">

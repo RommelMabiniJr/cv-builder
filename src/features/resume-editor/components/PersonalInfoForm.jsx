@@ -1,4 +1,5 @@
 import { RESUME_ACTIONS } from "../state/resumeActions";
+import StickySectionHeader from "./StickySectionHeader";
 
 const fields = [
   { name: "fullName", label: "Full name", type: "text", autocomplete: "name" },
@@ -32,7 +33,9 @@ function PersonalInfoForm({ personalInfo, dispatch }) {
 
   return (
     <section className="editor-section" aria-labelledby="personal-info-heading">
-      <h2 id="personal-info-heading">Personal information</h2>
+      <StickySectionHeader>
+        <h2 id="personal-info-heading">Personal information</h2>
+      </StickySectionHeader>
 
       <form className="form-grid" onSubmit={(event) => event.preventDefault()}>
         {fields.map((field) => (

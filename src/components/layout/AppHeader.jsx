@@ -1,27 +1,34 @@
-function AppHeader({ onStartBlank, onLoadSample }) {
+function AppHeader({ selectedTemplate, onTemplateChange }) {
   return (
     <header className="app-header">
       <div className="app-brand">
         <span className="app-brand__icon">CV</span>
+
         <span className="app-brand__name">Resume Builder</span>
+
+        <span className="app-brand__divider" aria-hidden="true">
+          |
+        </span>
+
+        <span className="app-brand__description">
+          Edit your information and build your CV.
+        </span>
       </div>
 
-      <nav className="app-header__actions" aria-label="Resume actions">
-        <button
-          type="button"
-          className="button button--secondary"
-          onClick={onLoadSample}
-        >
-          Load sample
-        </button>
+      <nav className="app-header__actions" aria-label="Application settings">
+        <div className="app-header__template">
+          <label className="template-label" htmlFor="template-select">Template</label>
 
-        <button
-          type="button"
-          className="button button--primary"
-          onClick={onStartBlank}
-        >
-          Start blank
-        </button>
+          <select
+            id="template-select"
+            value={selectedTemplate}
+            onChange={onTemplateChange}
+          >
+            <option value="modern">Modern</option>
+            <option value="classic">Classic</option>
+            <option value="minimal">Minimal</option>
+          </select>
+        </div>
       </nav>
     </header>
   );

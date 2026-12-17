@@ -249,9 +249,9 @@
   overflow-wrap: anywhere;
 }
 
-.resume-document--modern a:hover {
-  color: var(--color-primary);
-  text-decoration-color: var(--color-primary);
+.resume-document--modern .resume-document__contact a:hover {
+  color: var(--color-primary-dark);
+  text-decoration-color: var(--color-primary-dark);
 }
 
 

@@ -1,6 +1,9 @@
 import { createId } from "../../../data/createBlankResume";
 import { RESUME_ACTIONS } from "../state/resumeActions";
 
+import Icon from "../../../components/ui/Icon";
+import StickySectionHeader from "./StickySectionHeader";
+
 function EducationSection({ education, dispatch }) {
   function addEducation() {
     dispatch({
@@ -43,10 +46,12 @@ function EducationSection({ education, dispatch }) {
 
   return (
     <section className="editor-section" aria-labelledby="education-heading">
-      <div className="editor-section__header">
+      <StickySectionHeader>
         <div>
           <h2 id="education-heading">Education</h2>
-          <p>Add your academic qualifications and achievements.</p>
+          <p className="section-description">
+            Add your academic qualifications and achievements.
+          </p>
         </div>
 
         <button
@@ -56,7 +61,7 @@ function EducationSection({ education, dispatch }) {
         >
           + Add education
         </button>
-      </div>
+      </StickySectionHeader>
 
       {education.length === 0 ? (
         <p className="empty-state">No education entries added yet.</p>
@@ -65,7 +70,11 @@ function EducationSection({ education, dispatch }) {
           {education.map((item, index) => (
             <article className="experience-card" key={item.id}>
               <div className="experience-card__header">
-                <h3>Education {index + 1}</h3>
+                <h3>
+                  {education.institution?.trim()
+                    ? `EDU${String(index + 1).padStart(2, "0")} — ${education.institution.trim()}`
+                    : `EDU${String(index + 1).padStart(2, "0")} — New Education`}
+                </h3>
 
                 <button
                   type="button"
@@ -73,6 +82,7 @@ function EducationSection({ education, dispatch }) {
                   onClick={() => removeEducation(item.id)}
                   aria-label={`Remove education ${index + 1}`}
                 >
+                  <Icon name="trash-2" size={15} />
                   Remove
                 </button>
               </div>

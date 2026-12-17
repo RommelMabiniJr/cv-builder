@@ -2,6 +2,10 @@ import { useState } from "react";
 import { createId } from "../../../data/createBlankResume";
 import { RESUME_ACTIONS } from "../state/resumeActions";
 
+import StickySectionHeader from "./StickySectionHeader";
+
+import Icon from "../../../components/ui/Icon";
+
 function SkillCategoryCard({ category, index, dispatch }) {
   const [newSkill, setNewSkill] = useState("");
 
@@ -30,7 +34,7 @@ function SkillCategoryCard({ category, index, dispatch }) {
     if (alreadyExists) return;
 
     updateCategory({
-      items: [...category.items, skill],
+      items: [skill, ...category.items],
     });
 
     setNewSkill("");
@@ -63,7 +67,10 @@ function SkillCategoryCard({ category, index, dispatch }) {
   return (
     <article className="experience-card">
       <div className="experience-card__header">
-        <h3>Skill category {index + 1}</h3>
+        <h3>
+          {category.category.trim() ||
+            `Category ${String(index + 1).padStart(2, "0")}`}
+        </h3>
 
         <button
           type="button"
@@ -71,6 +78,7 @@ function SkillCategoryCard({ category, index, dispatch }) {
           onClick={removeCategory}
           aria-label={`Remove skill category ${index + 1}`}
         >
+          <Icon name="trash-2" size={15} />
           Remove category
         </button>
       </div>
@@ -103,6 +111,7 @@ function SkillCategoryCard({ category, index, dispatch }) {
               onClick={() => removeSkill(skillIndex)}
               aria-label={`Remove ${skill || `skill ${skillIndex + 1}`}`}
             >
+              <Icon name="trash-2" size={15} />
               Remove
             </button>
           </div>
@@ -150,10 +159,12 @@ function SkillsSection({ skills, dispatch }) {
 
   return (
     <section className="editor-section" aria-labelledby="skills-heading">
-      <div className="editor-section__header">
+      <StickySectionHeader>
         <div>
           <h2 id="skills-heading">Skills</h2>
-          <p>Organize your technical and professional skills into groups.</p>
+          <p className="section-description">
+            Organize your technical and professional skills into groups.
+          </p>
         </div>
 
         <button
@@ -163,7 +174,7 @@ function SkillsSection({ skills, dispatch }) {
         >
           + Add category
         </button>
-      </div>
+      </StickySectionHeader>
 
       {skills.length === 0 ? (
         <p className="empty-state">No skill categories added yet.</p>

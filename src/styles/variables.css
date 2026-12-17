@@ -1,50 +1,115 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap'); */
 
 :root {
-  /* Brand */
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
+  /* =========================================
+     BRAND
+  ========================================= */
+  --color-primary: #E6FF3D;
+  --color-primary-hover: #D5ED32;
+  --color-primary-dark: color-mix(in srgb, var(--color-primary) 45%, #171717);
 
-  /* Background */
-  --color-background: #f8fafc;
-  --color-surface: #ffffff;
+  /* =========================================
+     APPLICATION SURFACES
+  ========================================= */
+  --color-background: #ECECE8;
+  --color-surface: #F5F4EF;
+  --color-surface-secondary: #E6E6E0;
+  --color-shell: #ECECE8;
 
-  /* Text */
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #64748b;
+  /* =========================================
+     TEXT
+  ========================================= */
+  --color-text-primary: #171717;
+  --color-text-secondary: #555550;
+  --color-text-muted: #777770;
 
-  /* Borders */
-  --color-border: #e2e8f0;
+  /* =========================================
+     BORDERS
+  ========================================= */
+  --color-border: #171717;
+  --color-border-subtle: #B8B8B0;
+  --color-border-strong: #171717;
+  --border-width: 2px;
 
-  /* Status */
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
+  /* =========================================
+     STATUS
+  ========================================= */
+  --color-success: #287A42;
+  --color-danger: #C43131;
+  --color-focus-ring: #E6FF3D;
+  --color-disabled: #D6D6CE;
+  --color-disabled-text: #777770;
 
-  /* Typography */
-  --font-family: Inter, Arial, sans-serif;
+  /* =========================================
+     TYPOGRAPHY
+  ========================================= */
+  --font-family: "Space Grotesk", Arial, sans-serif;
+  --font-family-mono: "JetBrains Mono", monospace;
 
-  /* Spacing */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2.25rem;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+
+  /* =========================================
+     SPACING
+  ========================================= */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 16px;
   --spacing-lg: 24px;
   --spacing-xl: 32px;
 
-  /* Radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  /* =========================================
+     SHAPES
+  ========================================= */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgb(15 23 42 / 8%);
-  --shadow-md: 0 4px 12px rgb(15 23 42 / 8%);
+  /* =========================================
+     SHADOWS
+  ========================================= */
+  --shadow-sm: 3px 3px 0 rgb(23 23 23 / 12%);
+  --shadow-md: 5px 5px 0 rgb(23 23 23 / 15%);
+  --shadow-lg: 7px 7px 0 rgb(23 23 23 / 18%);
 
+  /* =========================================
+     MOTION
+  ========================================= */
+  --transition-fast: 150ms ease-out;
+  --transition-normal: 220ms ease-out;
 
-   /* Resume preview */
+  /* =========================================
+     LAYOUT
+  ========================================= */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 500;
+  --app-header-height: 76px;
+  --app-header-height-mobile: 68px;
+  --nav-tab-height: 46px;
+  /* =========================================
+     RESUME DOCUMENT
+     Independent from application UI
+  ========================================= */
   --resume-color-text: #1e293b;
   --resume-color-muted: #64748b;
   --resume-color-border: #cbd5e1;
   --resume-color-accent: #2563eb;
 
   --resume-font-family: Arial, sans-serif;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --app-header-height: 68px;
+  }
 }
