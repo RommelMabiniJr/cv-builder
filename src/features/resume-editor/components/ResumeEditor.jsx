@@ -6,16 +6,12 @@ import SkillsSection from "./SkillsSection";
 import ProjectsSection from "./ProjectsSection";
 import CertificationsSection from "./CertificationsSection";
 
-function ResumeEditor({ resume, dispatch }) {
+function ResumeEditor({ resume, dispatch, isActive = true }) {
   return (
-    <section className="editor-panel" aria-labelledby="editor-heading">
-      <div className="panel-heading">
-        <div>
-          <h1 id="editor-heading">Your resume</h1>
-          <p>Edit your information and build your CV.</p>
-        </div>
-      </div>
-
+    <section
+      className={`editor-panel ${isActive ? "is-active" : "is-inactive"}`}
+      aria-label="Resume editor"
+    >
       <div className="editor-content">
         <PersonalInfoForm
           personalInfo={resume.personalInfo}

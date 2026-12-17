@@ -1,5 +1,8 @@
 import { createId } from "../../../data/createBlankResume";
 import { RESUME_ACTIONS } from "../state/resumeActions";
+import StickySectionHeader from "./StickySectionHeader";
+
+import Icon from "../../../components/ui/Icon";
 
 function ExperienceSection({ experiences, dispatch }) {
   function addExperience() {
@@ -44,10 +47,10 @@ function ExperienceSection({ experiences, dispatch }) {
 
   return (
     <section className="editor-section" aria-labelledby="experience-heading">
-      <div className="editor-section__header">
+      <StickySectionHeader>
         <div>
           <h2 id="experience-heading">Work experience</h2>
-          <p>Add your previous and current positions.</p>
+          <p className="section-description">Add your previous and current positions.</p>
         </div>
 
         <button
@@ -55,9 +58,10 @@ function ExperienceSection({ experiences, dispatch }) {
           className="button button--secondary"
           onClick={addExperience}
         >
-          + Add experience
+          <Icon name="plus" size={16} />
+          Add experience
         </button>
-      </div>
+      </StickySectionHeader>
 
       {experiences.length === 0 ? (
         <p className="empty-state">No work experience added yet.</p>
@@ -66,7 +70,11 @@ function ExperienceSection({ experiences, dispatch }) {
           {experiences.map((experience, index) => (
             <article className="experience-card" key={experience.id}>
               <div className="experience-card__header">
-                <h3>Experience {index + 1}</h3>
+                <h3>
+                  {experience.position?.trim()
+                    ? `JOB${String(index + 1).padStart(2, "0")} — ${experience.position.trim()}`
+                    : `JOB${String(index + 1).padStart(2, "0")} — New Position`}
+                </h3>
 
                 <button
                   type="button"
@@ -74,6 +82,7 @@ function ExperienceSection({ experiences, dispatch }) {
                   onClick={() => removeExperience(experience.id)}
                   aria-label={`Remove experience ${index + 1}`}
                 >
+                  <Icon name="trash-2" size={15} />
                   Remove
                 </button>
               </div>
@@ -125,7 +134,7 @@ function ExperienceSection({ experiences, dispatch }) {
                   <input
                     id={`start-date-${experience.id}`}
                     value={experience.startDate}
-                    placeholder="e.g. Jan 2023"
+                    placeholder="e.g. 2023-01"
                     onChange={(event) =>
                       updateExperience(experience.id, {
                         startDate: event.target.value,
@@ -139,7 +148,7 @@ function ExperienceSection({ experiences, dispatch }) {
                   <input
                     id={`end-date-${experience.id}`}
                     value={experience.endDate}
-                    placeholder="e.g. Dec 2024"
+                    placeholder="e.g. 2024-12"
                     disabled={experience.isCurrent}
                     onChange={(event) =>
                       updateExperience(experience.id, {

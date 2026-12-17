@@ -1,30 +1,84 @@
+
+/* =========================================
+   PANEL HEADINGS
+========================================= */
+
 .panel-heading h1,
 .panel-heading h2 {
   font-size: 18px;
   font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 .panel-heading p {
-  margin-top: 3px;
+  margin-top: 4px;
   color: var(--color-text-secondary);
   font-size: 13px;
 }
+
+/* =========================================
+   EDITOR CONTENT
+========================================= */
 
 .editor-content {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 24px;
+  padding: 0 28px 28px;
+  background: var(--color-surface);
+  scrollbar-color: var(--color-text-muted) transparent;
+  scrollbar-width: thin;
 }
+
+.editor-content > .panel-heading {
+  margin: 0 -28px 28px;
+  padding: 18px 24px;
+
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-text-primary);
+}
+
+/* =========================================
+   EDITOR SECTIONS
+========================================= */
 
 .editor-section {
-  margin-top: 2rem;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  margin-top: 0;
+  padding: 24px 0 0;
 }
 
+/* Space before the first section's content */
 .editor-section:first-child {
-  padding-top: 0;
+  padding-top: 10px;
+}
+
+
+.editor-section:last-child {
+  padding-bottom: 24px;
+  border-bottom: 0;
+}
+
+.editor-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.editor-section h2::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 22px;
+  flex-shrink: 0;
+  background: var(--color-primary);
+  border: 1px solid var(--color-text-primary);
 }
 
 .editor-section p {
@@ -32,192 +86,301 @@
   font-size: 14px;
 }
 
-.editor-section h2 {
-  margin-bottom: 1.25rem;
-  font-size: 1.1rem;
-}
+/* =========================================
+   FORM LAYOUT
+========================================= */
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 18px 16px;
 }
 
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 7px;
   min-width: 0;
 }
 
-.form-field label {
-  font-size: 0.875rem;
-  font-weight: 600;
+.form-field label,
+.skill-list > label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
 }
 
-.form-field input {
+/* =========================================
+   FORM CONTROLS
+========================================= */
+
+.form-field input,
+.form-field textarea,
+.form-field select,
+.skill-item input {
   width: 100%;
-  min-height: 42px;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font: inherit;
-}
+  min-height: 44px;
+  padding: 10px 12px;
 
-.form-field input:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
+  border: 2px solid var(--color-text-primary);
+  border-radius: 0;
+
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.5;
+
+  transition:
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .form-field textarea {
-  width: 100%;
   min-height: 140px;
-  padding: 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font: inherit;
-  line-height: 1.5;
+  padding: 12px;
+  line-height: 1.6;
   resize: vertical;
-}
-
-.form-field textarea:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
-}
-
-.form-hint {
-  margin: 0;
-  color: #6b7280;
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-
-.editor-section__header,
-.experience-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.editor-section__header {
-  margin-bottom: 1.25rem;
-}
-
-.editor-section__header p {
-  color: #6b7280;
-  font-size: 0.875rem;
-}
-
-.experience-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.experience-card {
-  padding: 1rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.experience-card__header h3 {
-  font-size: 0.95rem;
-}
-
-
-.form-field small {
-  color: #6b7280;
-  font-size: 0.75rem;
-}
-
-.form-checkbox {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-}
-
-.empty-state {
-  padding: 1.5rem;
-  color: #6b7280;
-  text-align: center;
-  border: 1px dashed #d1d5db;
-  border-radius: 8px;
-}
-
-.skill-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.skill-list > label {
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.skill-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
 }
 
 .skill-item input {
   flex: 1;
   min-width: 0;
-  min-height: 42px;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font: inherit;
 }
 
+.form-field input:hover,
+.form-field textarea:hover,
+.form-field select:hover,
+.skill-item input:hover {
+  background: #ffffff;
+}
+
+.form-field input:focus-visible,
+.form-field textarea:focus-visible,
+.form-field select:focus-visible,
 .skill-item input:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--color-text-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+/* =========================================
+   FORM HELPERS
+========================================= */
+
+.form-hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.form-field small {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.form-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-text-primary);
+}
+
+/* =========================================
+   SECTION HEADERS
+========================================= */
+
+.editor-section__header,
+.experience-card__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.editor-section__header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  min-height: 92px;
+  box-sizing: border-box;
+
+  margin: 0 -28px;
+  padding: 14px 28px;
+
+  background: var(--color-surface);
+  border-bottom: 2px solid transparent;
+  box-shadow: none;
+
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.editor-section__header + * {
+  margin-top: 20px;
+}
+
+.editor-section__header.is-sticky {
+  border-bottom-color: var(--color-text-primary);
+  box-shadow: 0 3px 0 rgb(23 23 23 / 8%);
+  /* background: var(--color-primary); */
+}
+
+/* Subtle fade beneath the sticky header */
+.editor-section__header.is-sticky::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+
+  background: linear-gradient(
+    to bottom,
+    rgb(23 23 23 / 7%),
+    rgb(23 23 23 / 0%)
+  );
+
+  pointer-events: none;
+}
+
+.editor-section__header h2 {
+  margin-bottom: 0;
+}
+
+.editor-section__header p {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+/* =========================================
+   EXPERIENCE CARDS
+========================================= */
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.experience-card {
+  padding: 18px;
+  border: 2px solid var(--color-text-primary);
+  border-radius: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  background: var(--color-surface);
+  box-shadow: 4px 4px 0 var(--color-text-primary);
+
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.experience-card__header h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.empty-state {
+  padding: 24px 18px;
+
+  color: var(--color-text-secondary);
+  text-align: center;
+
+  border: 2px dashed var(--color-border-strong);
+  border-radius: 0;
+  background: var(--color-surface-secondary);
+
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   SKILLS
+========================================= */
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .add-skill-form {
   display: flex;
   align-items: flex-end;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .add-skill-form .form-field {
   flex: 1;
+  min-width: 0;
 }
 
 .add-skill-form button {
   flex-shrink: 0;
 }
 
+/* =========================================
+   PROJECTS
+========================================= */
+
 .project-bullets {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .project-bullets h4 {
   font-size: 0.9rem;
+  font-weight: 700;
 }
 
+/* =========================================
+   CERTIFICATIONS
+========================================= */
 
-/* Certifications Section */
 .certification-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 16px;
 }
 
 .certification-card {
-  padding: 1rem;
-  border: 1px solid var(--color-border, #e5e7eb);
-  border-radius: 0.75rem;
-  background: var(--color-surface, #ffffff);
+  padding: 18px;
+
+  border: 2px solid var(--color-text-primary);
+  border-radius: 0;
+
+  background: var(--color-surface);
+  box-shadow: 4px 4px 0 var(--color-text-primary);
 }
 
 .certification-card__header {
@@ -225,29 +388,71 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 18px;
 }
 
 .certification-card__header h3 {
   margin: 0;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* Tablet */
+/* =========================================
+   RESPONSIVE
+========================================= */
+
 @media (max-width: 1023px) {
   .form-grid {
     grid-template-columns: 1fr;
   }
 
   .editor-content {
-    padding: 16px;
+    padding: 0 20px 20px;
+  }
+
+  .editor-content > .panel-heading {
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+
+  .editor-section__header {
+    margin-inline: -20px;
+    padding-inline: 20px;
   }
 }
 
 @media (max-width: 767px) {
   .editor-content {
     overflow: visible;
+    padding: 0 16px 20px;
+  }
+
+  .editor-content > .panel-heading {
+    margin-inline: -16px;
+    margin-bottom: 20px;
+    padding: 16px;
+  }
+
+  .editor-section {
+    margin-top: 20px;
+    padding: 20px 0;
+  }
+  
+  .editor-section__header {
+    top: calc(
+      var(--app-header-height-mobile) +
+      var(--nav-tab-height)
+    );
+    margin-inline: -16px;
+    padding: 12px 16px;
+  }
+
+  /* .editor-section__header.is-sticky {
+    padding-top: calc(var(--app-header-height) + var(--nav-tab-height) + 12px);
+  } */
+
+  .editor-section__header.is-sticky::after {
+    height: 40px;
   }
 }
 
@@ -259,5 +464,11 @@
 
   .skill-item {
     align-items: stretch;
+  }
+
+  .experience-card,
+  .certification-card {
+    padding: 14px;
+    box-shadow: 3px 3px 0 var(--color-text-primary);
   }
 }

@@ -1,6 +1,8 @@
 import { createId } from "../../../data/createBlankResume";
 import { RESUME_ACTIONS } from "../state/resumeActions";
 
+import Icon from "../../../components/ui/Icon";
+
 function CertificationsSection({ certifications, dispatch }) {
   const addCertification = () => {
     dispatch({
@@ -44,7 +46,9 @@ function CertificationsSection({ certifications, dispatch }) {
       <div className="editor-section__header">
         <div>
           <h2>Certifications</h2>
-          <p>Add professional certifications and credentials.</p>
+          <p className="section-description">
+            Add professional certifications and credentials.
+          </p>
         </div>
 
         <button
@@ -66,7 +70,11 @@ function CertificationsSection({ certifications, dispatch }) {
           {certifications.map((certification, index) => (
             <article className="certification-card" key={certification.id}>
               <div className="certification-card__header">
-                <h3>Certification {index + 1}</h3>
+                <h3>
+                  {certification.name?.trim()
+                    ? `CERT${String(index + 1).padStart(2, "0")} — ${certification.name.trim()}`
+                    : `CERT${String(index + 1).padStart(2, "0")} — New Certification`}
+                </h3>
 
                 <button
                   type="button"
@@ -74,6 +82,7 @@ function CertificationsSection({ certifications, dispatch }) {
                   onClick={() => removeCertification(certification.id)}
                   aria-label={`Remove certification ${index + 1}`}
                 >
+                  <Icon name="trash-2" size={15} />
                   Remove
                 </button>
               </div>
