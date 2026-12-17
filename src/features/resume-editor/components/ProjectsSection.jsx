@@ -146,7 +146,7 @@ function ProjectCard({ project, index, dispatch }) {
             key={`${project.id}-technology-${technologyIndex}`}
           >
             <input
-              aria-label={`Technology ${technologyIndex + 1}`}
+              aria-label={`Technology ${technologyIndex + 1} for project ${index + 1}`}
               value={technology}
               onChange={(event) =>
                 updateTechnology(technologyIndex, event.target.value)
@@ -206,7 +206,7 @@ function ProjectCard({ project, index, dispatch }) {
             key={`${project.id}-bullet-${bulletIndex}`}
           >
             <input
-              aria-label={`Project bullet ${bulletIndex + 1}`}
+              aria-label={`Achievement ${bulletIndex + 1} for project ${index + 1}`}
               value={bullet}
               onChange={(event) =>
                 updateBullet(bulletIndex, event.target.value)

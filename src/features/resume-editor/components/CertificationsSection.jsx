@@ -43,24 +43,25 @@ function CertificationsSection({ certifications, dispatch }) {
   };
 
   return (
-    <section className="editor-section">
+    <section
+      className="editor-section"
+      aria-labelledby="certifications-heading"
+    >
       <StickySectionHeader>
-        <div className="editor-section__header">
-          <div>
-            <h2>Certifications</h2>
-            <p className="section-description">
-              Add professional certifications and credentials.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            className="button button--secondary"
-            onClick={addCertification}
-            >
-            + Add certification
-          </button>
+        <div>
+          <h2 id="certifications-heading">Certifications</h2>
+          <p className="section-description">
+            Add professional certifications and credentials.
+          </p>
         </div>
+
+        <button
+          type="button"
+          className="button button--secondary"
+          onClick={addCertification}
+        >
+          + Add certification
+        </button>
       </StickySectionHeader>
 
       {certifications.length === 0 ? (

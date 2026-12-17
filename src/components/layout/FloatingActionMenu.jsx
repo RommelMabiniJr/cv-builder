@@ -5,6 +5,7 @@ import Icon from "../ui/Icon";
 function FloatingActionMenu({ onExportPDF, onLoadSample, onStartBlank }) {
   const [isOpen, setIsOpen] = useState(true);
   const hoverTimeout = useRef(null);
+  const triggerRef = useRef(null);
 
   function clearHoverTimeout() {
     if (hoverTimeout.current) {
@@ -49,14 +50,16 @@ function FloatingActionMenu({ onExportPDF, onLoadSample, onStartBlank }) {
   function handleAction(action) {
     clearHoverTimeout();
     setIsOpen(false);
+    triggerRef.current?.focus();
     action();
   }
 
   useEffect(() => {
     function handleKeyDown(event) {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && isOpen) {
         clearHoverTimeout();
         setIsOpen(false);
+        triggerRef.current?.focus();
       }
     }
 
@@ -66,7 +69,7 @@ function FloatingActionMenu({ onExportPDF, onLoadSample, onStartBlank }) {
       document.removeEventListener("keydown", handleKeyDown);
       clearHoverTimeout();
     };
-  }, []);
+  }, [isOpen]);
 
   const actions = [
     {
@@ -124,6 +127,7 @@ function FloatingActionMenu({ onExportPDF, onLoadSample, onStartBlank }) {
       </div>
 
       <button
+        ref={triggerRef}
         type="button"
         className="floating-actions__trigger"
         aria-label={isOpen ? "Close resume actions" : "Open resume actions"}

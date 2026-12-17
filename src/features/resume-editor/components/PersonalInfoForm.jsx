@@ -17,8 +17,8 @@ const fields = [
     type: "text",
     autocomplete: "address-level2",
   },
-  { name: "website", label: "Website", type: "text" },
-  { name: "linkedin", label: "LinkedIn", type: "text" },
+  { name: "website", label: "Website", type: "url" },
+  { name: "linkedin", label: "LinkedIn", type: "url" },
 ];
 
 function PersonalInfoForm({ personalInfo, dispatch }) {
