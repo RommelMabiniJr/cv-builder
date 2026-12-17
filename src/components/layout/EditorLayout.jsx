@@ -7,8 +7,6 @@ function EditorLayout({
   activeWorkspace,
   onWorkspaceChange,
   selectedTemplate,
-  onTemplateChange,
-  onExportPDF,
 }) {
   const isEditorActive = activeWorkspace === "editor";
   const isPreviewActive = activeWorkspace === "preview";
@@ -49,7 +47,6 @@ function EditorLayout({
         resume={resume}
         isActive={isPreviewActive}
         selectedTemplate={selectedTemplate}
-        onTemplateChange={onTemplateChange}
       />
     </main>
   );
