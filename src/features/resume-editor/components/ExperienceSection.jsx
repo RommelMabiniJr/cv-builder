@@ -50,7 +50,9 @@ function ExperienceSection({ experiences, dispatch }) {
       <StickySectionHeader>
         <div>
           <h2 id="experience-heading">Work experience</h2>
-          <p className="section-description">Add your previous and current positions.</p>
+          <p className="section-description">
+            Add your previous and current positions.
+          </p>
         </div>
 
         <button
@@ -92,6 +94,7 @@ function ExperienceSection({ experiences, dispatch }) {
                   <label htmlFor={`position-${experience.id}`}>Job title</label>
                   <input
                     id={`position-${experience.id}`}
+                    type="text"
                     value={experience.position}
                     onChange={(event) =>
                       updateExperience(experience.id, {
@@ -105,6 +108,7 @@ function ExperienceSection({ experiences, dispatch }) {
                   <label htmlFor={`company-${experience.id}`}>Company</label>
                   <input
                     id={`company-${experience.id}`}
+                    type="text"
                     value={experience.company}
                     onChange={(event) =>
                       updateExperience(experience.id, {
@@ -118,6 +122,7 @@ function ExperienceSection({ experiences, dispatch }) {
                   <label htmlFor={`location-${experience.id}`}>Location</label>
                   <input
                     id={`location-${experience.id}`}
+                    type="text"
                     value={experience.location}
                     onChange={(event) =>
                       updateExperience(experience.id, {
@@ -133,6 +138,7 @@ function ExperienceSection({ experiences, dispatch }) {
                   </label>
                   <input
                     id={`start-date-${experience.id}`}
+                    type="text"
                     value={experience.startDate}
                     placeholder="e.g. 2023-01"
                     onChange={(event) =>
@@ -147,6 +153,7 @@ function ExperienceSection({ experiences, dispatch }) {
                   <label htmlFor={`end-date-${experience.id}`}>End date</label>
                   <input
                     id={`end-date-${experience.id}`}
+                    type="text"
                     value={experience.endDate}
                     placeholder="e.g. 2024-12"
                     disabled={experience.isCurrent}

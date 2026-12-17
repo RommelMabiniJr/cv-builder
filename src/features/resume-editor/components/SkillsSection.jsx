@@ -95,7 +95,7 @@ function SkillCategoryCard({ category, index, dispatch }) {
       </div>
 
       <div className="skill-list">
-        <label>Skills</label>
+        <h4>Skills</h4>
 
         {category.items.map((skill, skillIndex) => (
           <div className="skill-item" key={`${category.id}-${skillIndex}`}>

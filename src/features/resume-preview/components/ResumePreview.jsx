@@ -2,8 +2,6 @@ import ModernTemplate from "../templates/ModernTemplate";
 import ClassicTemplate from "../templates/ClassicTemplate";
 import MinimalTemplate from "../templates/MinimalTemplate";
 
-import Icon from "../../../components/ui/Icon";
-
 const TEMPLATE_COMPONENTS = {
   modern: ModernTemplate,
   classic: ClassicTemplate,
@@ -14,7 +12,6 @@ function ResumePreview({
   resume,
   isActive = true,
   selectedTemplate,
-  onTemplateChange,
 }) {
   const TemplateComponent =
     TEMPLATE_COMPONENTS[selectedTemplate] || ModernTemplate;

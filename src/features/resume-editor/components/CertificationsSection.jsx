@@ -1,5 +1,6 @@
 import { createId } from "../../../data/createBlankResume";
 import { RESUME_ACTIONS } from "../state/resumeActions";
+import StickySectionHeader from "./StickySectionHeader";
 
 import Icon from "../../../components/ui/Icon";
 
@@ -42,10 +43,13 @@ function CertificationsSection({ certifications, dispatch }) {
   };
 
   return (
-    <section className="editor-section">
-      <div className="editor-section__header">
+    <section
+      className="editor-section"
+      aria-labelledby="certifications-heading"
+    >
+      <StickySectionHeader>
         <div>
-          <h2>Certifications</h2>
+          <h2 id="certifications-heading">Certifications</h2>
           <p className="section-description">
             Add professional certifications and credentials.
           </p>
@@ -58,7 +62,7 @@ function CertificationsSection({ certifications, dispatch }) {
         >
           + Add certification
         </button>
-      </div>
+      </StickySectionHeader>
 
       {certifications.length === 0 ? (
         <div className="empty-state">

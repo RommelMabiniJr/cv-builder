@@ -7,21 +7,23 @@ function EditorLayout({
   activeWorkspace,
   onWorkspaceChange,
   selectedTemplate,
-  onTemplateChange,
-  onExportPDF,
 }) {
   const isEditorActive = activeWorkspace === "editor";
   const isPreviewActive = activeWorkspace === "preview";
 
   return (
     <main className="editor-layout">
-      <nav className="mobile-workspace-nav" aria-label="Resume workspace">
+      <div
+        className="mobile-workspace-nav"
+        role="group"
+        aria-label="Resume workspace"
+      >
         <button
           type="button"
           className={`mobile-workspace-nav__tab editor-tab ${
             isEditorActive ? "is-active" : ""
           }`}
-          aria-current={isEditorActive ? "page" : undefined}
+          aria-pressed={isEditorActive}
           onClick={() => onWorkspaceChange("editor")}
         >
           Edit
@@ -32,12 +34,12 @@ function EditorLayout({
           className={`mobile-workspace-nav__tab preview-tab ${
             isPreviewActive ? "is-active" : ""
           }`}
-          aria-current={isPreviewActive ? "page" : undefined}
+          aria-pressed={isPreviewActive}
           onClick={() => onWorkspaceChange("preview")}
         >
           Preview
         </button>
-      </nav>
+      </div>
 
       <ResumeEditor
         resume={resume}
@@ -49,7 +51,6 @@ function EditorLayout({
         resume={resume}
         isActive={isPreviewActive}
         selectedTemplate={selectedTemplate}
-        onTemplateChange={onTemplateChange}
       />
     </main>
   );

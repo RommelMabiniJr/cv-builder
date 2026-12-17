@@ -71,8 +71,8 @@ function EducationSection({ education, dispatch }) {
             <article className="experience-card" key={item.id}>
               <div className="experience-card__header">
                 <h3>
-                  {education.institution?.trim()
-                    ? `EDU${String(index + 1).padStart(2, "0")} — ${education.institution.trim()}`
+                  {item.institution?.trim()
+                    ? `EDU${String(index + 1).padStart(2, "0")} — ${item.institution.trim()}`
                     : `EDU${String(index + 1).padStart(2, "0")} — New Education`}
                 </h3>
 

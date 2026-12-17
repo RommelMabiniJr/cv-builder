@@ -63,8 +63,6 @@ function App() {
         activeWorkspace={activeWorkspace}
         onWorkspaceChange={setActiveWorkspace}
         selectedTemplate={selectedTemplate}
-        onTemplateChange={handleTemplateChange}
-        onExportPDF={handleExportPDF}
       />
 
       <FloatingActionMenu

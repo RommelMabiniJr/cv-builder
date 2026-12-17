@@ -2,9 +2,11 @@ function AppHeader({ selectedTemplate, onTemplateChange }) {
   return (
     <header className="app-header">
       <div className="app-brand">
-        <span className="app-brand__icon">CV</span>
+        <span className="app-brand__icon" aria-hidden="true">
+          CV
+        </span>
 
-        <span className="app-brand__name">Resume Builder</span>
+        <h1 className="app-brand__name">Resume Builder</h1>
 
         <span className="app-brand__divider" aria-hidden="true">
           |
@@ -17,7 +19,9 @@ function AppHeader({ selectedTemplate, onTemplateChange }) {
 
       <nav className="app-header__actions" aria-label="Application settings">
         <div className="app-header__template">
-          <label className="template-label" htmlFor="template-select">Template</label>
+          <label className="template-label" htmlFor="template-select">
+            Template
+          </label>
 
           <select
             id="template-select"
